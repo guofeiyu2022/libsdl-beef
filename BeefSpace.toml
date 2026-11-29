@@ -1,0 +1,7 @@
+FileVersion = 1
+
+[Workspace]
+StartupProject = "libsdl-beef"
+
+[Projects]
+libsdl-beef = {Path = "."}

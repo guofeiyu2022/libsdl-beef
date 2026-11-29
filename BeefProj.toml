@@ -1,0 +1,10 @@
+FileVersion = 1
+
+[Project]
+Name = "libsdl-beef"
+TargetType = "BeefLib"
+StartupObject = "Program"
+
+[Configs.Debug.Win64]
+
+[Configs.Release.Win64]

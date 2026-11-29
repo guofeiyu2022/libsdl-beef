@@ -1,0 +1,17 @@
+# Local generator output
+/build/
+
+# Manually downloaded SDL sources
+/third_party/
+
+# Personal IDE files
+/.vs/
+/.vscode/
+*.user
+*.suo
+
+# Temporary files
+*.log
+*.tmp
+Thumbs.db
+Desktop.ini
