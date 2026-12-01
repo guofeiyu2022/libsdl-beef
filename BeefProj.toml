@@ -6,5 +6,13 @@ TargetType = "BeefLib"
 StartupObject = "Program"
 
 [Configs.Debug.Win64]
+LibPaths = ["$(ProjectDir)/dist/windows/x64/lib/SDL3.lib", "$(ProjectDir)/dist/windows/x64/lib/SDL3_ttf.lib", "$(ProjectDir)/dist/windows/x64/lib/SDL3_image.lib", "$(ProjectDir)/dist/windows/x64/lib/SDL3_mixer.lib"]
 
 [Configs.Release.Win64]
+LibPaths = ["$(ProjectDir)/dist/windows/x64/lib/SDL3.lib", "$(ProjectDir)/dist/windows/x64/lib/SDL3_ttf.lib", "$(ProjectDir)/dist/windows/x64/lib/SDL3_image.lib", "$(ProjectDir)/dist/windows/x64/lib/SDL3_mixer.lib"]
+
+[Configs.Debug.Win32]
+LibPaths = ["$(ProjectDir)/dist/windows/x86/lib/SDL3.lib", "$(ProjectDir)/dist/windows/x86/lib/SDL3_ttf.lib", "$(ProjectDir)/dist/windows/x86/lib/SDL3_image.lib", "$(ProjectDir)/dist/windows/x86/lib/SDL3_mixer.lib"]
+
+[Configs.Release.Win32]
+LibPaths = ["$(ProjectDir)/dist/windows/x86/lib/SDL3.lib", "$(ProjectDir)/dist/windows/x86/lib/SDL3_ttf.lib", "$(ProjectDir)/dist/windows/x86/lib/SDL3_image.lib", "$(ProjectDir)/dist/windows/x86/lib/SDL3_mixer.lib"]

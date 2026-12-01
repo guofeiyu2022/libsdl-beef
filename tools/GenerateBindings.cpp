@@ -312,7 +312,7 @@ static bool IsPublicName(const String &name) {
     if (CurrentLibrary == BINDING_SDL_TTF) return name.StartsWith("TTF_") || name.StartsWith("SDL_TTF_");
     if (CurrentLibrary == BINDING_SDL_MIXER) return name.StartsWith("MIX_") || name.StartsWith("SDL_MIXER_");
     if (CurrentLibrary == BINDING_SDL_IMAGE) return name.StartsWith("IMG_") || name.StartsWith("SDL_IMAGE_");
-    return name.StartsWith("SDL_") || name.StartsWith("Uint") || name.StartsWith("Sint");
+    return name.StartsWith("SDL_") || name.StartsWith("SDLK_") || name.StartsWith("Uint") || name.StartsWith("Sint");
 }
 static void AddAlias(const String &name, const String &type) {
     if (!Aliases.Contains(name)) Aliases.Set(name, type);
@@ -736,9 +736,17 @@ private:
 static bool IsCastType(const String &text) {
     return !MapType(text.Trim()).Empty();
 }
+// Function-like helper macros that appear in constant definitions (SDL_UINT64_C(0x20), SDL_BUTTON_MASK(x)).
+static String ExpandValueMacros(const String &input) {
+    String text = input.Trim();
+    if (text.StartsWith("SDL_BUTTON_MASK(") && text.EndsWith(")")) text = "(1 << (-1 + " + text.Substring(16) + ")";
+    const char *wrappers[] = {"SDL_UINT64_C", "SDL_SINT64_C", "SDL_UINT32_C", "SDL_SINT32_C"};
+    for (size_t i = 0; i < sizeof(wrappers) / sizeof(wrappers[0]); i++) text = text.Replaced(wrappers[i], "");
+    return text;
+}
 static bool TryEvaluate(const String &expression, uint64_t &value) {
     try {
-        String text = expression;
+        String text = ExpandValueMacros(expression);
         bool changed = true;
         while (changed) {
             changed = false;
@@ -1038,6 +1046,7 @@ static void Generate(const String &outputPath, const String &root) {
         if (!number) continue;
         String value, type;
         if (raw.Trim() == "true" || raw.Trim() == "false") { type = "bool"; value = raw.Trim(); }
+        else if (name == "SDL_MIN_SINT64" || name == "SDL_MIN_TIME") { type = "int64"; value = "int64.MinValue"; }
         else if (raw.Trim()[0] == '-') {
             bool negative = false;
             value = SignedValue(*number, negative);
